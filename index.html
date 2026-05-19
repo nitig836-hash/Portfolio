@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niti Kumar Gupta | Portfolio</title>
+
+  <style>
+    :root{
+      --bg:#0f172a;
+      --bg-secondary:#111827;
+      --card:rgba(255,255,255,0.08);
+      --glass:rgba(255,255,255,0.06);
+      --text:#f8fafc;
+      --muted:#94a3b8;
+      --primary:#8b5cf6;
+      --secondary:#06b6d4;
+      --border:rgba(255,255,255,0.1);
+      --shadow:0 10px 30px rgba(0,0,0,0.25);
+      --radius:24px;
+      --transition:all 0.35s ease;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(139,92,246,0.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(6,182,212,0.2), transparent 30%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size:40px 40px;
+      z-index:-1;
+    }
+
+    img{
+      max-width:100%;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    .container{
+      width:min(1180px, 92%);
+      margin:auto;
+    }
+
+    section{
+      padding:100px 0;
+      position:relative;
+    }
+
+    .section-title{
+      font-size:clamp(2rem,5vw,3rem);
+      margin-bottom:18px;
+      text-align:center;
+      font-weight:800;
+      letter-spacing:-1px;
+    }
+
+    .section-subtitle{
+      text-align:center;
+      color:var(--muted);
+      max-width:700px;
+      margin:0 auto 60px;
+      font-size:1rem;
+    }
+
+    /* NAVBAR */
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(14px);
+      background:rgba(15,23,42,0.65);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+    }
+
+    .logo{
+      font-size:1.4rem;
+      font-weight:800;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      transition:var(--transition);
+      position:relative;
+      font-size:0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+      color:var(--text);
+    }
+
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      width:0;
+      height:2px;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+      transition:var(--transition);
+      border-radius:10px;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after{
+      width:100%;
+    }
+
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      gap:5px;
+      cursor:pointer;
+    }
+
+    .hamburger span{
+      width:26px;
+      height:3px;
+      background:#fff;
+      border-radius:20px;
+      transition:var(--transition);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1.2fr 0.8fr;
+      align-items:center;
+      gap:60px;
+    }
+
+    .hero-text h1{
+      font-size:clamp(3rem,8vw,5.5rem);
+      line-height:1;
+      margin-bottom:20px;
+      font-weight:900;
+      letter-spacing:-3px;
+    }
+
+    .gradient-text{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-text p{
+      color:var(--muted);
+      font-size:1.08rem;
+      max-width:620px;
+      margin-bottom:35px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+    }
+
+    .btn{
+      padding:15px 28px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      transition:var(--transition);
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:#fff;
+      box-shadow:0 10px 25px rgba(139,92,246,0.3);
+    }
+
+    .btn-secondary{
+      background:var(--glass);
+      border:1px solid var(--border);
+      color:#fff;
+      backdrop-filter:blur(10px);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+    }
+
+    .hero-card{
+      background:var(--glass);
+      border:1px solid var(--border);
+      padding:35px;
+      border-radius:var(--radius);
+      backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:linear-gradient(var(--primary),transparent);
+      border-radius:50%;
+      top:-60px;
+      right:-60px;
+      opacity:0.5;
+      filter:blur(30px);
+    }
+
+    .hero-card h3{
+      margin-bottom:16px;
+      font-size:1.4rem;
+    }
+
+    .hero-card p{
+      color:var(--muted);
+      margin-bottom:25px;
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,0.05);
+      padding:20px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.06);
+      text-align:center;
+    }
+
+    .stat h4{
+      font-size:1.6rem;
+      margin-bottom:5px;
+    }
+
+    .stat span{
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+
+    /* ABOUT */
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:start;
+    }
+
+    .glass-card{
+      background:var(--glass);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:35px;
+      backdrop-filter:blur(12px);
+      box-shadow:var(--shadow);
+      transition:var(--transition);
+    }
+
+    .glass-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(255,255,255,0.16);
+    }
+
+    .glass-card h3{
+      margin-bottom:16px;
+      font-size:1.5rem;
+    }
+
+    .glass-card p{
+      color:var(--muted);
+    }
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-top:25px;
+    }
+
+    .skill{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:20px;
+      padding:20px;
+      transition:var(--transition);
+    }
+
+    .skill:hover{
+      transform:translateY(-4px);
+    }
+
+    .skill h4{
+      margin-bottom:8px;
+    }
+
+    .skill p{
+      font-size:0.92rem;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:var(--glass);
+      border:1px solid var(--border);
+      border-radius:28px;
+      overflow:hidden;
+      transition:var(--transition);
+      position:relative;
+      backdrop-filter:blur(12px);
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    .project-image{
+      height:220px;
+      background:
+      linear-gradient(135deg, rgba(139,92,246,0.8), rgba(6,182,212,0.8)),
+      #111;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:3rem;
+    }
+
+    .project-content{
+      padding:28px;
+    }
+
+    .project-content h3{
+      margin-bottom:12px;
+      font-size:1.4rem;
+    }
+
+    .project-content p{
+      color:var(--muted);
+      margin-bottom:22px;
+    }
+
+    /* EXPERIENCE */
+
+    .experience-card{
+      max-width:850px;
+      margin:auto;
+      text-align:center;
+      position:relative;
+    }
+
+    .experience-card h2{
+      font-size:clamp(2rem,6vw,4rem);
+      margin-bottom:20px;
+    }
+
+    .momo-count{
+      font-size:5rem;
+      font-weight:900;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      line-height:1;
+      margin:25px 0;
+      animation:float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    /* CONTACT */
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:35px;
+    }
+
+    .contact-info{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .contact-item{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      padding:22px;
+      border-radius:22px;
+      background:var(--glass);
+      border:1px solid var(--border);
+    }
+
+    .contact-icon{
+      width:50px;
+      height:50px;
+      border-radius:16px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.2rem;
+      flex-shrink:0;
+    }
+
+    .contact-item h4{
+      margin-bottom:5px;
+    }
+
+    .contact-item p{
+      color:var(--muted);
+      word-break:break-word;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      padding:16px 18px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      color:#fff;
+      outline:none;
+      transition:var(--transition);
+      resize:none;
+    }
+
+    input:focus,
+    textarea:focus{
+      border-color:var(--primary);
+      box-shadow:0 0 0 4px rgba(139,92,246,0.12);
+    }
+
+    textarea{
+      min-height:150px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:35px 0;
+      border-top:1px solid rgba(255,255,255,0.06);
+      text-align:center;
+      color:var(--muted);
+    }
+
+    /* REVEAL */
+
+    .reveal{
+      opacity:0;
+      transform:translateY(60px);
+      transition:1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero-content,
+      .about-grid,
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding-top:120px;
+      }
+
+      .hero-text{
+        text-align:center;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      .hero-card{
+        max-width:500px;
+        margin:auto;
+      }
+
+      .nav-links{
+        position:fixed;
+        top:80px;
+        right:-100%;
+        width:260px;
+        height:calc(100vh - 80px);
+        background:rgba(15,23,42,0.96);
+        backdrop-filter:blur(18px);
+        flex-direction:column;
+        padding-top:50px;
+        transition:0.4s ease;
+        border-left:1px solid rgba(255,255,255,0.06);
+      }
+
+      .nav-links.active{
+        right:0;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+    }
+
+    @media(max-width:600px){
+
+      section{
+        padding:80px 0;
+      }
+
+      .skills{
+        grid-template-columns:1fr;
+      }
+
+      .hero-stats{
+        grid-template-columns:1fr;
+      }
+
+      .momo-count{
+        font-size:3.5rem;
+      }
+
+      .btn{
+        width:100%;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Niti Kumar Gupta</div>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-text reveal">
+          <h1>
+            Hi, I'm <span class="gradient-text">Niti Kumar Gupta</span>
+          </h1>
+
+          <p>
+            A curious and quick learner pursuing a Bachelor of Arts, driven by creativity and a passion for building meaningful ideas. Brings fresh perspectives and an energetic approach to everything undertaken.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <h3>Personal Snapshot</h3>
+
+          <p>
+            Currently pursuing BA at Surya Sen Mahavidyalaya college while continuously learning and exploring new ideas.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <h4>1+</h4>
+              <span>Projects</span>
+            </div>
+
+            <div class="stat">
+              <h4>100+</h4>
+              <span>Hours of Learning</span>
+            </div>
+
+            <div class="stat">
+              <h4>∞</h4>
+              <span>Curiosity</span>
+            </div>
+
+            <div class="stat">
+              <h4>24/7</h4>
+              <span>Learning Mode</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container">
+
+      <h2 class="section-title reveal">About Me</h2>
+      <p class="section-subtitle reveal">
+        Passionate about learning, growing, and experimenting with creative ideas and projects.
+      </p>
+
+      <div class="about-grid">
+
+        <div class="glass-card reveal">
+          <h3>Who Am I?</h3>
+
+          <p>
+            I'm Niti Kumar Gupta, a quick learner who enjoys exploring new things and constantly improving. Currently pursuing BA at Surya Sen Mahavidyalaya college, I love combining creativity with curiosity to build meaningful and fun experiences.
+          </p>
+
+          <div class="skills">
+
+            <div class="skill">
+              <h4>⚡ Fast Learner</h4>
+              <p>Quickly adapts to new tools, ideas, and environments.</p>
+            </div>
+
+            <div class="skill">
+              <h4>🎯 Focused</h4>
+              <p>Committed to completing tasks with consistency and energy.</p>
+            </div>
+
+            <div class="skill">
+              <h4>💡 Creative</h4>
+              <p>Enjoys fresh ideas and modern design thinking.</p>
+            </div>
+
+            <div class="skill">
+              <h4>🚀 Growth Mindset</h4>
+              <p>Always eager to improve and level up skills.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="glass-card reveal">
+          <h3>Why Work With Me?</h3>
+
+          <p>
+            I bring enthusiasm, adaptability, and positive energy into every project. Whether learning something new or collaborating on creative ideas, I believe in building experiences that feel clean, modern, and impactful.
+          </p>
+
+          <br>
+
+          <p>
+            Outside academics and projects, I also possess a highly refined perspective shaped through diverse real-world experiences.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title reveal">Projects</h2>
+      <p class="section-subtitle reveal">
+        A showcase of ideas, creativity, and experiments.
+      </p>
+
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-image">
+            🏋️
+          </div>
+
+          <div class="project-content">
+            <h3>Fitness App</h3>
+
+            <p>
+              A modern fitness application focused on helping users stay active, track routines, and maintain healthy habits through a clean user experience.
+            </p>
+
+            <a href="https://fitnessapp-five-hazel.vercel.app/" class="btn btn-primary">
+              Project Link
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+
+  <section id="experience">
+    <div class="container">
+
+      <div class="glass-card experience-card reveal">
+
+        <h2>Experience</h2>
+
+        <p class="section-subtitle" style="margin-bottom:10px;">
+          Years of dedication. Countless moments of excellence.
+        </p>
+
+        <div class="momo-count">100+</div>
+
+        <p>
+          Consistently demonstrating focus, discipline, and a strong drive for excellence.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+
+      <h2 class="section-title reveal">Get In Touch</h2>
+
+      <p class="section-subtitle reveal">
+        Let’s connect and create something awesome together.
+      </p>
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+
+            <div>
+              <h4>Email</h4>
+              <p>nitig836@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+
+            <div>
+              <h4>Phone</h4>
+              <p>7047136201</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">💻</div>
+
+            <div>
+              <h4>GitHub</h4>
+              <p><a href="https://github.com/nitig836-hash/">https://github.com/nitig836-hash/</a></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="glass-card reveal">
+
+          <form>
+            <input type="text" placeholder="Your Name" />
+            <input type="email" placeholder="Your Email" />
+            <textarea placeholder="Your Message"></textarea>
+
+            <button type="submit" class="btn btn-primary">
+              Send Message
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 Niti Kumar Gupta • Designed with modern aesthetics.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+
+    // MOBILE MENU
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    // ACTIVE NAVBAR LINK
+
+    const sections = document.querySelectorAll("section");
+    const navItems = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+
+      let current = "";
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+
+        if (pageYOffset >= sectionTop - 200) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navItems.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href").includes(current)) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    // REVEAL ANIMATION
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll(){
+      reveals.forEach(item => {
+        const windowHeight = window.innerHeight;
+        const revealTop = item.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if(revealTop < windowHeight - revealPoint){
+          item.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // FORM PREVENT
+
+    document.querySelector("form").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const button = this.querySelector("button");
+
+      button.innerText = "Message Sent ✓";
+
+      setTimeout(() => {
+        button.innerText = "Send Message";
+      }, 2500);
+
+      this.reset();
+    });
+
+  </script>
+
+</body>
+</html>x
